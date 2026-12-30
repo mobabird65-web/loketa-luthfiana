@@ -2,7 +2,7 @@
 
 Aplikasi pendaftaran dan antrean pasien klinik, dibuat dengan HTML, CSS, dan JavaScript tanpa framework.
 
-**Demo:** https://USERNAME.github.io/loketa/
+**Demo:** https://Luthfiana.github.io/loketa/
 
 ## Pemenuhan ketentuan tugas
 
