@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Loketa, aplikasi pendaftaran dan antrean pasien klinik berbasis HTML, CSS, dan JavaScript.">
+  <meta name="theme-color" content="#14285A">
+  <title>Loketa | Pendaftaran Pasien</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314285A'/%3E%3Cpath d='M7 9h18v4a3 3 0 0 0 0 6v4H7v-4a3 3 0 0 0 0-6z' fill='%23FFD24A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten</a>
+
+  <header class="kepala">
+    <a class="merek" href="#dashboard">
+      <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 3h28v5a4 4 0 0 0 0 8v5H2v-5a4 4 0 0 0 0-8z"/></svg>
+      Loketa
+    </a>
+    <nav class="menu" aria-label="Menu utama">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#pasien">Data pasien</a>
+      <a href="#daftar">Daftarkan pasien</a>
+    </nav>
+    <time class="jam" id="jam"></time>
+  </header>
+
+  <main id="konten" tabindex="-1">
+    <div class="info" id="infoContoh" hidden>
+      <p>Yang tampil sekarang adalah data contoh, bukan pasien sungguhan.</p>
+      <button type="button" class="tautan" id="hapusContoh">Hapus data contoh</button>
+    </div>
+
+    <!-- Halaman 1: dashboard -->
+    <section class="halaman" id="hal-dashboard" aria-labelledby="judul-dashboard">
+      <div class="judul">
+        <h1 id="judul-dashboard">Antrean hari ini</h1>
+        <a class="tombol utama" href="#daftar">Daftarkan pasien</a>
+      </div>
+
+      <div class="papan">
+        <div class="tiket" id="tiket">
+          <div class="tiket-isi" aria-live="polite">
+            <p id="tiketLabel">Sedang dilayani</p>
+            <p class="tiket-nomor" id="tiketNomor"></p>
+            <p class="tiket-nama" id="tiketNama"></p>
+            <p id="tiketPoli"></p>
+          </div>
+          <div class="tiket-aksi">
+            <p id="tiketBerikut"></p>
+            <button type="button" class="tombol gelap" id="panggil">Panggil berikutnya</button>
+          </div>
+        </div>
+
+        <div class="menunggu">
+          <h2>Menunggu giliran</h2>
+          <ol id="daftarTunggu"></ol>
+        </div>
+      </div>
+
+      <dl class="ringkasan" id="ringkasan"></dl>
+
+      <h2>Pasien hari ini per poli</h2>
+      <div class="gulir">
+        <table class="tabel-poli">
+          <thead><tr><th>Poli</th><th>Menunggu</th><th>Dilayani</th><th>Selesai</th><th>Total</th></tr></thead>
+          <tbody id="isiPoli"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Halaman 2: data pasien -->
+    <section class="halaman" id="hal-pasien" aria-labelledby="judul-pasien" hidden>
+      <div class="judul">
+        <h1 id="judul-pasien">Data pasien</h1>
+        <button type="button" class="tombol" id="ekspor">Unduh CSV</button>
+      </div>
+
+      <form class="saring" id="saring" role="search">
+        <label class="lebar">Cari nama, nomor, atau keluhan
+          <input type="search" id="cari" autocomplete="off">
+        </label>
+        <label>Poli <select id="saringPoli"><option value="">Semua poli</option></select></label>
+        <label>Status <select id="saringStatus"><option value="">Semua status</option></select></label>
+        <label>Kunjungan
+          <select id="saringWaktu">
+            <option value="">Semua tanggal</option>
+            <option value="hari">Hari ini</option>
+            <option value="nanti">Akan datang</option>
+            <option value="lalu">Sudah lewat</option>
+          </select>
+        </label>
+      </form>
+
+      <p id="jumlahHasil" aria-live="polite"></p>
+      <table class="tabel-pasien" id="tabelPasien">
+        <thead><tr><th>Nomor</th><th>Pasien</th><th>Kunjungan</th><th>Keluhan</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="isiPasien"></tbody>
+      </table>
+      <div class="kosong" id="kosong" hidden></div>
+    </section>
+
+    <!-- Halaman 3: formulir. Semua kolom isian dibuat oleh script.js -->
+    <section class="halaman" id="hal-daftar" aria-labelledby="judul-daftar" hidden>
+      <div class="judul"><h1 id="judul-daftar">Daftarkan pasien</h1></div>
+      <div class="tata-form">
+        <form id="formPasien" novalidate></form>
+        <aside class="pratinjau" aria-label="Pratinjau tiket">
+          <h2>Tiket pasien</h2>
+          <div class="tiket kecil">
+            <div class="tiket-isi">
+              <p id="praPoli"></p>
+              <p class="tiket-nomor" id="praNomor"></p>
+              <p class="tiket-nama" id="praNama"></p>
+              <p id="praTanggal"></p>
+            </div>
+          </div>
+          <p class="bantuan">Nomor dibuat otomatis sesuai poli dan tanggal kunjungan.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">Data tersimpan di browser perangkat ini dan tidak dikirim ke server.</footer>
+
+  <dialog id="dialog" aria-labelledby="dialogJudul">
+    <form method="dialog">
+      <h2 id="dialogJudul"></h2>
+      <p id="dialogTeks"></p>
+      <div class="deret">
+        <button class="tombol" value="batal">Batal</button>
+        <button class="tombol bahaya" value="ya" id="dialogYa"></button>
+      </div>
+    </form>
+  </dialog>
+  <div class="pesan" id="pesan" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
